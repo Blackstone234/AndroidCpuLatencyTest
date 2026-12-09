@@ -1,6 +1,5 @@
-# 目前 release 没有打开 minify，这份规则是给"打开 R8 之后仍然能跑"准备的。
-# 主要风险是 JNI：native 侧按名字找 Java_com_example_cpulatency_MainActivity_*，
-# 类名和方法名都不能被改。
+# JNI：native 侧按名字查找 Java_com_example_cpulatency_MainActivity_*，
+# 类名、方法名、字段名都不能被改。
 -keep class com.example.cpulatency.MainActivity {
     native <methods>;
     <fields>;
@@ -8,3 +7,9 @@
 -keepclasseswithmembernames class * {
     native <methods>;
 }
+
+# miuix-blur 的 AAR 没有带 proguard.txt（无 consumer rules），R8 无从判断
+# 内部哪些符号不能动。发布版直接整包保留，用体积换确定性。
+-keep class top.yukonga.miuix.** { *; }
+-keepclassmembers class top.yukonga.miuix.** { *; }
+-dontwarn top.yukonga.miuix.**
