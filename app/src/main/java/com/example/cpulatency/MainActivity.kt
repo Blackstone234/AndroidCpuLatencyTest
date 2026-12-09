@@ -448,12 +448,12 @@ class MainActivity : ComponentActivity() {
                         }
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            MatrixBlock(coreCount, matrix, measured)
                             IterationsCard(iterations, isRunning) { iterations = it }
                             RunControls(isRunning, { startRun() }, { stopRun() })
                             if (phase != Phase.Idle) {
                                 ProgressBlock(statusLabel, progress, elapsedMs, etaMs, isRunning)
                             }
-                            MatrixBlock(coreCount, matrix, measured)
                             CopyButton(hasResults, { copyData() })
                             InfoCard(coreCount, allowedMask)
                         }
