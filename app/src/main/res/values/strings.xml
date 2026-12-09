@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">CPU Latency</string>
+    <string name="app_title">CPU Inter-Core Latency</string>
+
+    <string name="info_cores">CPU Cores: %1$d</string>
+    <string name="info_affinity">Main-thread affinity at launch: %1$s</string>
+    <string name="info_note_mask">Not a gate: the vendor scheduler rewrites affinity per thread, so a mask that looks narrow here often still allows pinning other cores. The matrix uses the real pin result, not this snapshot.</string>
+    <string name="info_note_measure">Measures one-way inter-core latency in ns. N/A = the pin to that CPU failed (sched_setaffinity returned EINVAL/EPERM): outside the app cpuset or blocked by a vendor scheduler policy. err = the pin worked but the sample was contaminated or timed out. The diagonal is the same-core store-to-load floor and is left out of the statistics.</string>
+
+    <string name="iterations_title">Samples</string>
+    <string name="iterations_hint">Split across 5 passes; each sample is 500 round trips. More = more accurate, slower.</string>
+
+    <string name="action_start">Start Latency Test</string>
+    <string name="action_running">Running…</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_copy">Copy Data to Clipboard</string>
+
+    <string name="progress_measuring">Measuring %1$s  (%2$d%%)</string>
+    <string name="progress_finished">Finished: %1$s  (%2$d%%)</string>
+    <string name="progress_eta">Elapsed %1$s · ETA %2$s</string>
+    <string name="progress_elapsed">Elapsed %1$s</string>
+
+    <string name="pair_self" tools:ignore="PluralsCandidate">C%1$d self</string>
+    <string name="pair_cross">C%1$d → C%2$d</string>
+    <string name="status_idle">Idle</string>
+    <string name="status_done">Done</string>
+    <string name="status_stopped">Stopped</string>
+
+    <string name="matrix_title">Latency Matrix (ns)</string>
+    <string name="matrix_subtitle">Row = source, column = target. Diagonal = same-core floor.</string>
+    <string name="matrix_corner">from\nto</string>
+    <string name="matrix_description" tools:ignore="PluralsCandidate">%1$d by %2$d latency matrix in nanoseconds. Average %3$d, minimum %4$d, maximum %5$d.</string>
+
+    <string name="legend_low">Low</string>
+    <string name="legend_med">Med</string>
+    <string name="legend_high">High</string>
+    <string name="legend_self">Self</string>
+    <string name="legend_na">N/A</string>
+
+    <string name="stat_avg">Avg</string>
+    <string name="stat_min">Min</string>
+    <string name="stat_max">Max</string>
+    <string name="stat_na">N/A</string>
+
+    <string name="cell_pending">…</string>
+    <string name="cell_na">N/A</string>
+    <string name="cell_err">err</string>
+
+    <string name="copied_toast">Data copied to clipboard</string>
+</resources>

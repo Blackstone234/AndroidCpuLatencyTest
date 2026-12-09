@@ -1,0 +1,24 @@
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+app/.cxx/
+.cxx/
+.kotlin/
+
+# Machine-local config (SDK path, signing passwords)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+
+# Scratch
+captures/
+*.hprof
+
+# 调试过程产物的截图，不属于项目素材
+artifacts/verify/

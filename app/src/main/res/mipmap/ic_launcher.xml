@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 24/25 fallback: the adaptive layers flattened into one vector. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M24,4h60a20,20 0 0 1 20,20v60a20,20 0 0 1 -20,20h-60a20,20 0 0 1 -20,-20v-60a20,20 0 0 1 20,-20z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="108"
+                android:endY="108">
+                <item android:offset="0" android:color="#FF121A26" />
+                <item android:offset="1" android:color="#FF27395A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FF8AD8FF"
+        android:pathData="M38,54h8v14h-8z" />
+    <path
+        android:fillColor="#FF58AFFF"
+        android:pathData="M50,46h8v22h-8z" />
+    <path
+        android:fillColor="#FF2D6BF0"
+        android:pathData="M62,38h8v30h-8z" />
+</vector>

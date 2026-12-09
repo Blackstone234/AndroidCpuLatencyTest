@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three rising bars: cores and their latency, in the matrix ramp colours. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF8AD8FF"
+        android:pathData="M38,54h8v14h-8z" />
+    <path
+        android:fillColor="#FF58AFFF"
+        android:pathData="M50,46h8v22h-8z" />
+    <path
+        android:fillColor="#FF2D6BF0"
+        android:pathData="M62,38h8v30h-8z" />
+</vector>
