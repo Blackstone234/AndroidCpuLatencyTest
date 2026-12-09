@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- API 24/25 fallback: the adaptive layers flattened into one vector. -->
+<!-- API 24/25 回退图标：自适应图标的背景与前景摊平成一张矢量图。 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
     <path android:pathData="M24,4h60a20,20 0 0 1 20,20v60a20,20 0 0 1 -20,20h-60a20,20 0 0 1 -20,-20v-60a20,20 0 0 1 20,-20z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -19,13 +20,23 @@
             </gradient>
         </aapt:attr>
     </path>
-    <path
-        android:fillColor="#FF8AD8FF"
-        android:pathData="M38,54h8v14h-8z" />
-    <path
-        android:fillColor="#FF58AFFF"
-        android:pathData="M50,46h8v22h-8z" />
-    <path
-        android:fillColor="#FF2D6BF0"
-        android:pathData="M62,38h8v30h-8z" />
+
+    <path android:fillColor="#FF37474F"
+        android:pathData="M31,26h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FF2E7D32"
+        android:pathData="M51,26h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFB71C1C"
+        android:pathData="M71,26h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FF2E7D32"
+        android:pathData="M31,46h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FF546E7A"
+        android:pathData="M51,46h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFF9A825"
+        android:pathData="M71,46h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFB71C1C"
+        android:pathData="M31,66h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFF9A825"
+        android:pathData="M51,66h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FF37474F"
+        android:pathData="M71,66h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
 </vector>

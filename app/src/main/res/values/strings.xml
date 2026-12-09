@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">CPU Latency</string>
-    <string name="app_title">CPU Inter-Core Latency</string>
+    <string name="app_name">CPU 延迟</string>
+    <string name="app_title">CPU 核间延迟</string>
 
-    <string name="info_cores">CPU Cores: %1$d</string>
-    <string name="info_affinity">Main-thread affinity at launch: %1$s</string>
-    <string name="info_note_mask">Not a gate: the vendor scheduler rewrites affinity per thread, so a mask that looks narrow here often still allows pinning other cores. The matrix uses the real pin result, not this snapshot.</string>
-    <string name="info_note_measure">Measures one-way inter-core latency in ns. N/A = the pin to that CPU failed (sched_setaffinity returned EINVAL/EPERM): outside the app cpuset or blocked by a vendor scheduler policy. err = the pin worked but the sample was contaminated or timed out. The diagonal is the same-core store-to-load floor and is left out of the statistics.</string>
+    <string name="info_cores">CPU 核心数：%1$d</string>
+    <string name="info_affinity">启动时主线程亲和性：%1$s</string>
+    <string name="info_note_mask">这不是限制条件：厂商调度器会不断改写线程亲和性，这里看到的窄掩码往往仍能钉到其他核心。矩阵用的是真实钉核结果，而不是这个快照。</string>
+    <string name="info_note_measure">测量单程核间延迟（ns）。N/A 表示钉到该 CPU 失败（sched_setaffinity 返回 EINVAL/EPERM）：不在本应用的 cpuset 内，或被厂商调度策略拦截。err 表示钉核成功但样本被迁核污染或超时。对角线是同一个核，不测，直接显示 -。</string>
 
-    <string name="iterations_title">Samples</string>
-    <string name="iterations_hint">Split across 5 passes; each sample is 500 round trips. More = more accurate, slower.</string>
+    <string name="iterations_title">采样数</string>
+    <string name="iterations_hint">分 5 轮采样，每次采样 = 500 次往返。越多越准，也越慢。</string>
 
-    <string name="action_start">Start Latency Test</string>
-    <string name="action_running">Running…</string>
-    <string name="action_stop">Stop</string>
-    <string name="action_copy">Copy Data to Clipboard</string>
+    <string name="action_start">开始测量</string>
+    <string name="action_running">测量中…</string>
+    <string name="action_stop">停止</string>
+    <string name="action_copy">复制数据到剪贴板</string>
 
-    <string name="progress_measuring">Measuring %1$s  (%2$d%%)</string>
-    <string name="progress_finished">Finished: %1$s  (%2$d%%)</string>
-    <string name="progress_eta">Elapsed %1$s · ETA %2$s</string>
-    <string name="progress_elapsed">Elapsed %1$s</string>
+    <string name="progress_measuring">正在测量 %1$s（%2$d%%）</string>
+    <string name="progress_finished">已结束：%1$s（%2$d%%）</string>
+    <string name="progress_eta">已用 %1$s · 预计还需 %2$s</string>
+    <string name="progress_elapsed">已用 %1$s</string>
 
-    <string name="pair_self" tools:ignore="PluralsCandidate">C%1$d self</string>
+    <string name="pair_self" tools:ignore="PluralsCandidate">C%1$d 自核</string>
     <string name="pair_cross">C%1$d → C%2$d</string>
-    <string name="status_idle">Idle</string>
-    <string name="status_done">Done</string>
-    <string name="status_stopped">Stopped</string>
+    <string name="status_idle">空闲</string>
+    <string name="status_done">已完成</string>
+    <string name="status_stopped">已停止</string>
 
-    <string name="matrix_title">Latency Matrix (ns)</string>
-    <string name="matrix_subtitle">Row = source, column = target. Diagonal = same-core floor.</string>
-    <string name="matrix_corner">from\nto</string>
-    <string name="matrix_description" tools:ignore="PluralsCandidate">%1$d by %2$d latency matrix in nanoseconds. Average %3$d, minimum %4$d, maximum %5$d.</string>
+    <string name="matrix_title">延迟矩阵（ns）</string>
+    <string name="matrix_subtitle">行 = 源核，列 = 目标核</string>
+    <string name="matrix_corner">源\n目</string>
+    <string name="matrix_description" tools:ignore="PluralsCandidate">%1$d × %2$d 延迟矩阵，单位纳秒。平均 %3$d，最小 %4$d，最大 %5$d。</string>
 
-    <string name="legend_low">Low</string>
-    <string name="legend_med">Med</string>
-    <string name="legend_high">High</string>
-    <string name="legend_self">Self</string>
-    <string name="legend_na">N/A</string>
+    <string name="legend_low">低</string>
+    <string name="legend_med">中</string>
+    <string name="legend_high">高</string>
+    <string name="legend_diag">对角线</string>
+    <string name="legend_na">不可用</string>
 
-    <string name="stat_avg">Avg</string>
-    <string name="stat_min">Min</string>
-    <string name="stat_max">Max</string>
+    <string name="stat_avg">平均</string>
+    <string name="stat_min">最小</string>
+    <string name="stat_max">最大</string>
     <string name="stat_na">N/A</string>
 
     <string name="cell_pending">…</string>
     <string name="cell_na">N/A</string>
-    <string name="cell_err">err</string>
+    <string name="cell_err">错误</string>
 
-    <string name="copied_toast">Data copied to clipboard</string>
+    <string name="copied_toast">数据已复制到剪贴板</string>
 </resources>

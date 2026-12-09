@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -244,6 +245,15 @@ class MainActivity : ComponentActivity() {
         val isRunning = phase == Phase.Running
         val hasResults = measured.any { it == 1 }
 
+        /* 测量期间保持屏幕常亮：熄屏会触发降频或把进程挂起，
+           样本的墙钟时间被拉长，数据就废了。结束即恢复系统设置。 */
+        val view = LocalView.current
+        DisposableEffect(isRunning) {
+            val previous = view.keepScreenOn
+            view.keepScreenOn = isRunning
+            onDispose { view.keepScreenOn = previous }
+        }
+
         /* Backgrounding the app freezes the process for the cgroup freezer: the
            samples still come back, but they are 100x too slow and silently
            contaminate the matrix. Abort instead of reporting junk. */
@@ -284,9 +294,12 @@ class MainActivity : ComponentActivity() {
                would wrongly mark cores as N/A. */
             allowedMask = getAllowedCpusMask()
 
-            val cells = ArrayList<Int>(coreCount * coreCount)
+            /* 对角线是同一个核，测了也没有意义，直接跳过。 */
+            val cells = ArrayList<Int>(coreCount * (coreCount - 1))
             for (src in 0 until coreCount) {
-                for (dst in 0 until coreCount) cells.add(src * coreCount + dst)
+                for (dst in 0 until coreCount) {
+                    if (src != dst) cells.add(src * coreCount + dst)
+                }
             }
             val total = cells.size
             val samples = iterations
@@ -418,13 +431,13 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier.width(400.dp),
                                 verticalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
-                                InfoCard(coreCount, allowedMask)
                                 IterationsCard(iterations, isRunning) { iterations = it }
                                 RunControls(isRunning, { startRun() }, { stopRun() })
                                 if (phase != Phase.Idle) {
                                     ProgressBlock(statusLabel, progress, elapsedMs, etaMs, isRunning)
                                 }
                                 CopyButton(hasResults, { copyData() })
+                                InfoCard(coreCount, allowedMask)
                             }
                             Column(
                                 modifier = Modifier.weight(1f),
@@ -435,7 +448,6 @@ class MainActivity : ComponentActivity() {
                         }
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            InfoCard(coreCount, allowedMask)
                             IterationsCard(iterations, isRunning) { iterations = it }
                             RunControls(isRunning, { startRun() }, { stopRun() })
                             if (phase != Phase.Idle) {
@@ -443,6 +455,7 @@ class MainActivity : ComponentActivity() {
                             }
                             MatrixBlock(coreCount, matrix, measured)
                             CopyButton(hasResults, { copyData() })
+                            InfoCard(coreCount, allowedMask)
                         }
                     }
                     Spacer(Modifier.height(24.dp))
@@ -734,14 +747,15 @@ class MainActivity : ComponentActivity() {
                                 val isDiag = src == dst
                                 val ns = data[idx]
                                 val display = when {
+                                    isDiag -> "-"
                                     !isDone -> pendingText
                                     ns == VAL_NA -> naText
                                     ns > 0 -> "$ns"
                                     else -> errText
                                 }
                                 val bg = when {
-                                    !isDone -> pal.empty
                                     isDiag -> pal.diag
+                                    !isDone -> pal.empty
                                     ns == VAL_NA -> pal.na
                                     ns > 0 -> latencyColor(ns, minNs, maxNs)
                                     else -> pal.err
@@ -780,7 +794,7 @@ class MainActivity : ComponentActivity() {
                 LegendItem(RAMP_LOW, stringResource(R.string.legend_low))
                 LegendItem(RAMP_MID, stringResource(R.string.legend_med))
                 LegendItem(RAMP_HIGH, stringResource(R.string.legend_high))
-                LegendItem(pal.diag, stringResource(R.string.legend_self))
+                LegendItem(pal.diag, stringResource(R.string.legend_diag))
                 LegendItem(pal.na, stringResource(R.string.legend_na))
             }
 

@@ -1,17 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Themed icon (API 33+): a flat silhouette, the launcher tints it. -->
+<!-- 主题图标（API 33+）：同一张矩阵压成单色，由系统着色。 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M38,54h8v14h-8z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M50,46h8v22h-8z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M62,38h8v30h-8z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M31,26h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M51,26h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M71,26h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M31,46h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M51,46h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M71,46h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M31,66h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M51,66h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M71,66h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5z" />
 </vector>
