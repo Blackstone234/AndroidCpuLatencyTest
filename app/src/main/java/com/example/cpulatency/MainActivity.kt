@@ -6,8 +6,10 @@ import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -26,7 +28,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -246,12 +247,18 @@ class MainActivity : ComponentActivity() {
         val hasResults = measured.any { it == 1 }
 
         /* 测量期间保持屏幕常亮：熄屏会触发降频或把进程挂起，
-           样本的墙钟时间被拉长，数据就废了。结束即恢复系统设置。 */
-        val view = LocalView.current
+           样本的墙钟时间被拉长，数据就废了。结束即恢复。
+           走 window flag 而不是 View.keepScreenOn——后者在 HyperOS 上
+           不会传播到窗口（实测窗口 flags 里没有 KEEP_SCREEN_ON）。 */
+        val activity = LocalActivity.current
         DisposableEffect(isRunning) {
-            val previous = view.keepScreenOn
-            view.keepScreenOn = isRunning
-            onDispose { view.keepScreenOn = previous }
+            val window = activity?.window
+            if (isRunning) {
+                window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            } else {
+                window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+            onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
         }
 
         /* Backgrounding the app freezes the process for the cgroup freezer: the
